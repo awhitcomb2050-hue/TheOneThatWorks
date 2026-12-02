@@ -53,18 +53,19 @@ public class LimelightVision {
                 avgTy = sumTy / count;
                 targetVisible = true;
 
-                double cameraHeightInches = 13.625;
-                double goalHeight = 29.5;
-                double mountAngleDegrees = 0; // tilt
+                double cameraHeightInches = 8;
+                double goalHeight = 53.5;
+                double mountAngleDegrees = 45; // tilt
 
                 double angleToGoalDegrees = mountAngleDegrees + avgTy;
                 double angleToGoalRadians = angleToGoalDegrees * (Math.PI / 180.0);
 
                 double distance = (goalHeight - cameraHeightInches) / (Math.tan(angleToGoalRadians));
-                setCurrentDistance(distance);
+
 
 
                 telemetry.addLine("--- Multi-AprilTag Detected ---");
+
                 telemetry.addData("Tags Tracked in Middle", count);
                 telemetry.addData("Avg Distance to Center", "%.2f inches", Math.abs(currentDistance));
                 telemetry.addData("Avg Horizontal Center (tx)", "%.2f deg", avgTx);
@@ -81,8 +82,9 @@ public class LimelightVision {
         }
     }
 
+public double distance = currentDistance;
 
-    public void setCurrentDistance(double currentDistance) {
-        this.currentDistance = currentDistance;
+    public double distance() {
+        return currentDistance;
     }
 }

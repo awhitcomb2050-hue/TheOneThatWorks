@@ -10,6 +10,7 @@ public class shootingMath {
 
     public static DcMotorEx flywheel1;
     public static DcMotorEx flywheel2;
+    private static LimelightVision limelightVisionSystem;
 
     // Polynomial Coefficients for: Ax^2 + Bx + C
     public static double coeffA = -0.05;
@@ -18,6 +19,7 @@ public class shootingMath {
 
     // Allowed tolerance window (encoder ticks/second) to verify the wheels are up to speed
     public static double velocityTolerance = 50.0;
+
     private double lastTargetVelocity = 0;
 
 
@@ -42,18 +44,17 @@ public class shootingMath {
         return Math.abs(lastTargetVelocity - averageVelocity) <= velocityTolerance;
     }
 
-
-    public double calculateTargetVelocity(double distance) {
-        // target Velocity = Ax^2 + Bx + C
-        double targetVelocity = (coeffA * Math.pow(distance, 2)) + (coeffB * distance) + velocityInterceptC;
-
-        if (targetVelocity < velocityInterceptC) {
-            targetVelocity = velocityInterceptC;
-        }
-
-        // Cache the target velocity globally so isAtTargetVelocity() can inspect it
-        this.lastTargetVelocity = targetVelocity;
-
-        return targetVelocity;
-    }
+    public static double targetVelocity = coeffA * Math.pow(limelightVisionSystem.distance(), 2) + (coeffB * limelightVisionSystem.getDistance()) + velocityInterceptC;
+//    public double targetVelocity(double distance) {
+//        // target Velocity = Ax^2 + Bx + C
+//        double targetVelocity = (coeffA * Math.pow(distance, 2)) + (coeffB * distance) + velocityInterceptC;
+//
+//        if (targetVelocity < velocityInterceptC) {
+//            targetVelocity = velocityInterceptC;
+//        }
+//
+//        this.lastTargetVelocity = targetVelocity;
+//
+//        return targetVelocity;
+//    }
 }

@@ -19,10 +19,10 @@ public class Mecanum implements Drivetrain {
     private final CachedMotor[] motors;
     public final double[] wheelPowers = new double[4];
 
-    private static final int FL = 0;
-    private static final int FR = 1;
-    private static final int BL = 2;
-    private static final int BR = 3;
+    private static final int frontLeft = 0;
+    private static final int frontRight = 1;
+    private static final int leftRear = 2;
+    private static final int rightRear = 3;
 
     private double powerScale = 1.0;
     private DrivePowers drivePowers = DrivePowers.zero();
@@ -38,10 +38,10 @@ public class Mecanum implements Drivetrain {
                 new CachedMotor(map.get(DcMotorEx.class, config.backRightName.get()), powerDeadband)
         };
 
-        motors[FL].setDirection(config.frontLeftDirection.get());
-        motors[FR].setDirection(config.frontRightDirection.get());
-        motors[BL].setDirection(config.backLeftDirection.get());
-        motors[BR].setDirection(config.backRightDirection.get());
+        motors[frontLeft].setDirection(config.frontLeftDirection.get());
+        motors[frontRight].setDirection(config.frontRightDirection.get());
+        motors[leftRear].setDirection(config.backLeftDirection.get());
+        motors[rightRear].setDirection(config.backRightDirection.get());
 
         setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.FLOAT);
     }
@@ -76,10 +76,10 @@ public class Mecanum implements Drivetrain {
         double bl = forward + strafe - turn;
         double br = forward - strafe + turn;
 
-        wheelPowers[FL] = fl;
-        wheelPowers[FR] = fr;
-        wheelPowers[BL] = bl;
-        wheelPowers[BR] = br;
+        wheelPowers[frontLeft] = fl;
+        wheelPowers[frontRight] = fr;
+        wheelPowers[leftRear] = bl;
+        wheelPowers[rightRear] = br;
 
         return wheelPowers;
     }
@@ -141,10 +141,10 @@ public class Mecanum implements Drivetrain {
         map.put("strafe", drivePowers.strafe());
         map.put("turn", drivePowers.turn());
         map.put("powerScale", powerScale);
-        map.put("leftFrontWheelPower", wheelPowers[FL]);
-        map.put("rightFrontWheelPower", wheelPowers[FR]);
-        map.put("leftBackWheelPower", wheelPowers[BL]);
-        map.put("rightBackWheelPower", wheelPowers[BR]);
+        map.put("leftFrontWheelPower", wheelPowers[frontLeft]);
+        map.put("rightFrontWheelPower", wheelPowers[frontRight]);
+        map.put("leftBackWheelPower", wheelPowers[leftRear]);
+        map.put("rightBackWheelPower", wheelPowers[rightRear]);
 
         return map;
     }

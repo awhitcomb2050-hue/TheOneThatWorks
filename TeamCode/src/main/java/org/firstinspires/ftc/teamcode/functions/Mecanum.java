@@ -1,26 +1,26 @@
 package org.firstinspires.ftc.teamcode.functions;
 
 
+import com.acmerobotics.dashboard.config.Config;
 import com.qualcomm.robotcore.hardware.DcMotorEx;
 import com.qualcomm.robotcore.hardware.HardwareMap;
 
 public class Mecanum {
 
-    public DcMotorEx leftFront, rightFront, leftRear, rightRear;
-
-    public Mecanum(HardwareMap hardwareMap) {
-        leftFront = hardwareMap.get(DcMotorEx.class, "leftFront");
-        rightFront = hardwareMap.get(DcMotorEx.class, "rightFront");
+    public DcMotorEx frontLeft, frontRight, leftRear, rightRear;
+public Mecanum(HardwareMap hardwareMap) {
+    frontLeft = hardwareMap.get(DcMotorEx.class, "frontLeft");
+    frontRight = hardwareMap.get(DcMotorEx.class, "frontRight");
         leftRear = hardwareMap.get(DcMotorEx.class, "leftRear");
         rightRear = hardwareMap.get(DcMotorEx.class, "rightRear");
 
-        leftFront.setDirection(DcMotorEx.Direction.REVERSE);
+    frontLeft.setDirection(DcMotorEx.Direction.REVERSE);
         leftRear.setDirection(DcMotorEx.Direction.REVERSE);
-        rightFront.setDirection(DcMotorEx.Direction.FORWARD);
+    frontRight.setDirection(DcMotorEx.Direction.FORWARD);
         rightRear.setDirection(DcMotorEx.Direction.FORWARD);
 
-        leftFront.setZeroPowerBehavior(DcMotorEx.ZeroPowerBehavior.BRAKE);
-        rightFront.setZeroPowerBehavior(DcMotorEx.ZeroPowerBehavior.BRAKE);
+    frontLeft.setZeroPowerBehavior(DcMotorEx.ZeroPowerBehavior.BRAKE);
+    frontRight.setZeroPowerBehavior(DcMotorEx.ZeroPowerBehavior.BRAKE);
         leftRear.setZeroPowerBehavior(DcMotorEx.ZeroPowerBehavior.BRAKE);
         rightRear.setZeroPowerBehavior(DcMotorEx.ZeroPowerBehavior.BRAKE);
     }
@@ -33,9 +33,9 @@ public class Mecanum {
         double frontRightPower = (y - x - rx) / denominator;
         double backRightPower = (y + x - rx) / denominator;
 
-        leftFront.setPower(frontLeftPower);
+        frontLeft.setPower(frontLeftPower);
         leftRear.setPower(backLeftPower);
-        rightFront.setPower(frontRightPower);
+        frontRight.setPower(frontRightPower);
         rightRear.setPower(backRightPower);
     }
 
