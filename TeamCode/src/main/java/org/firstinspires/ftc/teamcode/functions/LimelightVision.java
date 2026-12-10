@@ -61,6 +61,7 @@ public class LimelightVision {
                 double angleToGoalRadians = angleToGoalDegrees * (Math.PI / 180.0);
 
                 double distance = (goalHeight - cameraHeightInches) / (Math.tan(angleToGoalRadians));
+                currentDistance = distance;
 
 
 
